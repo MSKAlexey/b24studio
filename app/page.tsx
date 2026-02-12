@@ -1,5 +1,9 @@
 // @ts-nocheck
 "use client";
+
+export const metadata = {
+  title: "Битрикс24 студия"
+};
 import { useState } from "react";
 
 const Button = ({ children, className = "", ...props }: any) => (
