@@ -2,8 +2,6 @@
 
 import React, { useState } from "react";
 
-// Типы кнопок
-
 type ButtonProps = React.PropsWithChildren<
   React.ButtonHTMLAttributes<HTMLButtonElement> & { className?: string }
 >;
@@ -24,10 +22,6 @@ const OutlineButton = ({ children, className = "", ...props }: ButtonProps) => (
   >
     {children}
   </button>
-);
-
-const Card = ({ children }: React.PropsWithChildren) => (
-  <div className="bg-white rounded-2xl shadow-md p-6">{children}</div>
 );
 
 const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
@@ -80,7 +74,7 @@ export default function Landing() {
           <p className="text-lg mb-8 text-slate-600">
             Автоматизируем продажи, задачи и работу команды за 7–14 дней.
           </p>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4">
             <Button onClick={openModal} className="text-lg">Оставить заявку</Button>
             <OutlineButton onClick={openModal} className="text-lg">Рассчитать стоимость</OutlineButton>
           </div>
@@ -91,6 +85,108 @@ export default function Landing() {
           <p className="mt-4 text-slate-600">
             Настраиваем CRM, автоматизируем бизнес-процессы и обучаем сотрудников.
           </p>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-16">Чем мы помогаем бизнесу</h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white border rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🚀</p>
+              <h3 className="text-xl font-bold mb-2">Внедрение Битрикс24</h3>
+              <p className="text-slate-600">Полный запуск системы с нуля под задачи вашей компании.</p>
+            </div>
+
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">📊</p>
+              <h3 className="text-xl font-bold mb-2">Настройка CRM</h3>
+              <p className="text-slate-600">Воронки продаж, карточки клиентов и автоматизация работы менеджеров.</p>
+            </div>
+
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">⚡</p>
+              <h3 className="text-xl font-bold mb-2">Автоматизация продаж</h3>
+              <p className="text-slate-600">Роботы, триггеры и бизнес‑процессы для роста конверсии.</p>
+            </div>
+
+            <div className="bg-white border rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🛠</p>
+              <h3 className="text-xl font-bold mb-2">Поддержка и сопровождение</h3>
+              <p className="text-slate-600">Развитие CRM, доработки и помощь после внедрения.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-16">Почему выбирают нас</h2>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🏆</p>
+              <h3 className="text-xl font-bold mb-2">Официальный партнёр Битрикс24</h3>
+              <p className="text-slate-600">Работаем по стандартам Bitrix и внедряем систему правильно с первого раза.</p>
+            </div>
+
+            <div className="bg-white border rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">⚙️</p>
+              <h3 className="text-xl font-bold mb-2">Внедрение под бизнес-процессы</h3>
+              <p className="text-slate-600">Не просто устанавливаем CRM — настраиваем под ваши реальные процессы.</p>
+            </div>
+
+            <div className="bg-white border rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🎓</p>
+              <h3 className="text-xl font-bold mb-2">Обучаем сотрудников</h3>
+              <p className="text-slate-600">Проводим обучение команды и помогаем быстро начать работать в системе.</p>
+            </div>
+
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🤝</p>
+              <h3 className="text-xl font-bold mb-2">Поддержка после запуска</h3>
+              <p className="text-slate-600">Остаёмся на связи и помогаем развивать CRM после внедрения.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 px-6 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-16">Пакеты внедрения</h2>
+
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="bg-white border rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">🚀</p>
+              <h3 className="text-xl font-bold mb-2">Старт</h3>
+              <p className="text-slate-600 mb-6">Быстрый запуск CRM и базовые настройки для начала работы.</p>
+              <Button onClick={openModal}>Оставить заявку</Button>
+            </div>
+
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">📈</p>
+              <h3 className="text-xl font-bold mb-2">Бизнес</h3>
+              <p className="text-slate-600 mb-6">Полноценное внедрение CRM с автоматизацией продаж.</p>
+              <Button onClick={openModal}>Оставить заявку</Button>
+            </div>
+
+            <div className="bg-sky-50 rounded-2xl p-8 shadow-md">
+              <p className="text-4xl mb-4">⚙️</p>
+              <h3 className="text-xl font-bold mb-2">Под ключ</h3>
+              <p className="text-slate-600 mb-6">Полная автоматизация процессов компании и обучение сотрудников.</p>
+              <Button onClick={openModal}>Оставить заявку</Button>
+            </div>
+
+            <div className="bg-white border rounded-2xl p-8 shadow-md flex flex-col justify-between">
+              <div>
+                <p className="text-4xl mb-4">💬</p>
+                <h3 className="text-xl font-bold mb-2">Индивидуальный проект</h3>
+                <p className="text-slate-600 mb-6">Подберём решение под задачи вашего бизнеса.</p>
+              </div>
+              <Button onClick={openModal}>Оставить заявку</Button>
+            </div>
+          </div>
         </div>
       </section>
 
